@@ -1,0 +1,153 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="hero-badge">COMP2154 Capstone Project</div>
+                <h1 class="hero-title">
+                    ADHD's Best Friend
+                </h1>
+                <p class="hero-subtitle">
+                    A student-focused productivity and task management web application designed to support
+                    organization, reduce overwhelm, and help users stay on track with courses, deadlines, and daily priorities.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="btn hero-btn-primary" href="#features">Explore Features</a>
+                    <a class="btn hero-btn-secondary" asp-area="" asp-page="/Privacy">Learn More</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <h3>Courses</h3>
+                        <p>Organize academic responsibilities in one place.</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Tasks</h3>
+                        <p>Track deadlines, progress, and priorities clearly.</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Focus</h3>
+                        <p>Encourage structure and consistent study habits.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="hero-panel">
+                    <div class="mock-window">
+                        <div class="mock-header">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="mock-body">
+                            <div class="mock-card">
+                                <small>Today's Priority</small>
+                                <h4>Complete COMP2154 Progress Update</h4>
+                                <p>Status: In Progress</p>
+                            </div>
+                            <div class="mock-list">
+                                <div class="mock-list-item">Review course deadlines</div>
+                                <div class="mock-list-item">Break large tasks into steps</div>
+                                <div class="mock-list-item">Track focus sessions</div>
+                                <div class="mock-list-item">Stay organized with less stress</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="features-section">
+    <div class="container">
+        <div class="section-heading text-center">
+            <h2>Core Features</h2>
+            <p>
+                ADHD's Best Friend is designed to make academic planning easier, clearer, and more manageable.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-xl-3">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">1</div>
+                    <h3>Course Management</h3>
+                    <p>
+                        Store and organize course information so students can keep all academic responsibilities in one central location.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">2</div>
+                    <h3>Task Tracking</h3>
+                    <p>
+                        Create tasks, monitor due dates, and manage priorities to reduce missed deadlines and last-minute stress.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">3</div>
+                    <h3>Task Steps</h3>
+                    <p>
+                        Break larger assignments into smaller steps so work feels more approachable and easier to complete.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">4</div>
+                    <h3>Dashboard View</h3>
+                    <p>
+                        Give users a simple overview of their workload, priorities, and productivity in a more structured format.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="why-section">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <div class="info-panel">
+                    <h2>Why this project matters</h2>
+                    <p>
+                        Many students struggle with task overload, inconsistent focus, and difficulty organizing school responsibilities.
+                        This project responds to that challenge by creating a calm and structured interface that supports academic productivity.
+                    </p>
+                    <p>
+                        The goal is not just to build a task app, but to build a tool that feels supportive, practical, and usable for students
+                        who benefit from more visual structure and simpler planning workflows.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="info-panel soft-highlight">
+                    <h2>Current development direction</h2>
+                    <ul class="project-list">
+                        <li>ASP.NET Core Razor Pages foundation</li>
+                        <li>Responsive user interface design</li>
+                        <li>Student-focused productivity workflow</li>
+                        <li>Expandable architecture for future modules</li>
+                        <li>Capstone-ready presentation and screenshots</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

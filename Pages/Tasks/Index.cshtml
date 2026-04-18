@@ -1,0 +1,77 @@
+@page
+@model ADHDsBestFriend.Pages.Tasks.IndexModel
+@{
+    ViewData["Title"] = "Tasks";
+}
+
+<section class="subpage-hero">
+    <div class="container">
+        <div class="subpage-badge">Task Management</div>
+        <h1 class="subpage-title">Tasks</h1>
+        <p class="subpage-subtitle">
+            View academic tasks, deadlines, course connections, and progress status.
+        </p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="section-toolbar">
+            <div>
+                <h2 class="section-title">Your Task List</h2>
+                <p class="section-text">Stay organized with task titles, due dates, priorities, and status tracking.</p>
+            </div>
+            <a asp-page="/Tasks/Create" class="btn hero-btn-primary">Add Task</a>
+        </div>
+
+        <div class="content-card">
+            @if (Model.Tasks.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table app-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Task</th>
+                                <th>Course</th>
+                                <th>Due Date</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var task in Model.Tasks)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@task.Title</strong><br />
+                                        <span class="table-subtext">@task.Description</span>
+                                    </td>
+                                    <td>@task.Course?.Name</td>
+                                    <td>@task.DueDate.ToString("MMM dd, yyyy")</td>
+                                    <td>
+                                        <span class="priority-badge priority-@task.Priority.ToLower().Replace(" ", "-")">
+                                            @task.Priority
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge status-@task.Status.ToLower().Replace(" ", "-")">
+                                            @task.Status
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <h3>No tasks added yet</h3>
+                    <p>Create your first academic task to start building your dashboard.</p>
+                    <a asp-page="/Tasks/Create" class="btn hero-btn-primary">Create First Task</a>
+                </div>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,104 @@
+@page
+@model ADHDsBestFriend.Pages.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="subpage-hero">
+    <div class="container">
+        <div class="subpage-badge">Student Productivity Overview</div>
+        <h1 class="subpage-title">Dashboard</h1>
+        <p class="subpage-subtitle">
+            View your current workload, urgent deadlines, and upcoming academic tasks in one place.
+        </p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="dashboard-stats">
+            <div class="dashboard-stat-card">
+                <span>Total Courses</span>
+                <h2>@Model.TotalCourses</h2>
+            </div>
+            <div class="dashboard-stat-card">
+                <span>Total Tasks</span>
+                <h2>@Model.TotalTasks</h2>
+            </div>
+            <div class="dashboard-stat-card">
+                <span>Due Soon</span>
+                <h2>@Model.DueSoonCount</h2>
+            </div>
+            <div class="dashboard-stat-card">
+                <span>Overdue</span>
+                <h2>@Model.OverdueCount</h2>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="content-card h-100">
+                    <div class="section-card-header">
+                        <h2>Due Soon</h2>
+                        <a asp-page="/Tasks/Index" class="section-link">View All</a>
+                    </div>
+
+                    @if (Model.DueSoonTasks.Any())
+                    {
+                    <div class="task-summary-list">
+                        @foreach (var task in Model.DueSoonTasks)
+                            {
+                        <div class="task-summary-item">
+                            <div>
+                                <h3>@task.Title</h3>
+                                <p>@task.CourseName • Due @task.DueDate.ToString("MMM dd, yyyy")</p>
+                            </div>
+                            <span class="priority-badge priority-@task.PriorityClass">@task.Priority</span>
+                        </div>
+                            }
+                    </div>
+                    }
+                    else
+                    {
+                    <div class="empty-state">
+                        <h3>No tasks due soon</h3>
+                        <p>Your upcoming task list is clear right now.</p>
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="content-card h-100">
+                    <div class="section-card-header">
+                        <h2>Overdue Tasks</h2>
+                        <a asp-page="/Tasks/Index" class="section-link">Manage Tasks</a>
+                    </div>
+
+                    @if (Model.OverdueTasks.Any())
+                    {
+                    <div class="task-summary-list">
+                        @foreach (var task in Model.OverdueTasks)
+                            {
+                        <div class="task-summary-item">
+                            <div>
+                                <h3>@task.Title</h3>
+                                <p>@task.CourseName • Due @task.DueDate.ToString("MMM dd, yyyy")</p>
+                            </div>
+                            <span class="status-badge status-overdue">Overdue</span>
+                        </div>
+                            }
+                    </div>
+                    }
+                    else
+                    {
+                    <div class="empty-state">
+                        <h3>No overdue tasks</h3>
+                        <p>Great — nothing is currently overdue.</p>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

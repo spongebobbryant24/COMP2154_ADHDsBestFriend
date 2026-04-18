@@ -1,0 +1,70 @@
+@page
+@model ADHDsBestFriend.Pages.Courses.IndexModel
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<section class="subpage-hero">
+    <div class="container">
+        <div class="subpage-badge">Course Management</div>
+        <h1 class="subpage-title">Courses</h1>
+        <p class="subpage-subtitle">
+            Organize your semester by keeping each class in one structured place.
+        </p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="section-toolbar">
+            <div>
+                <h2 class="section-title">Your Course List</h2>
+                <p class="section-text">Create and manage the academic courses connected to your tasks.</p>
+            </div>
+            <a asp-page="/Courses/Create" class="btn hero-btn-primary">Add Course</a>
+        </div>
+
+        <div class="content-card">
+            @if (Model.Courses.Any())
+            {
+            <div class="table-responsive">
+                <table class="table app-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Course Name</th>
+                            <th>Course Code</th>
+                            <th>Description</th>
+                            <th>Tasks</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var course in Model.Courses)
+                            {
+                        <tr>
+                            <td>@course.Name</td>
+                            <td>@course.Code</td>
+                            <td>@course.Description</td>
+                            <td>@course.Tasks.Count</td>
+                            <td>
+                                <a asp-page="/Courses/Edit" asp-route-id="@course.Id" class="btn btn-sm hero-btn-secondary">
+                                    Edit
+                                </a>
+                            </td>
+                        </tr>
+                            }
+                    </tbody>
+                </table>
+            </div>
+            }
+            else
+            {
+            <div class="empty-state">
+                <h3>No courses added yet</h3>
+                <p>Start by adding your first course to organize tasks by class.</p>
+                <a asp-page="/Courses/Create" class="btn hero-btn-primary">Create First Course</a>
+            </div>
+            }
+        </div>
+    </div>
+</section>

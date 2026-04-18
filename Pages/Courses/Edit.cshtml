@@ -1,0 +1,55 @@
+@page "{id:int}"
+@model ADHDsBestFriend.Pages.Courses.EditModel
+@{
+    ViewData["Title"] = "Edit Course";
+}
+
+<section class="subpage-hero">
+    <div class="container">
+        <div class="subpage-badge">Course Management</div>
+        <h1 class="subpage-title">Edit Course</h1>
+        <p class="subpage-subtitle">
+            Update the selected course information.
+        </p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="form-shell">
+            <div class="content-card">
+                <form method="post">
+                    <input type="hidden" asp-for="Course.Id" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Course.Name" class="form-label"></label>
+                        <input asp-for="Course.Name" class="form-control app-form-control" />
+                        <span asp-validation-for="Course.Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Course.Code" class="form-label"></label>
+                        <input asp-for="Course.Code" class="form-control app-form-control" />
+                        <span asp-validation-for="Course.Code" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Course.Description" class="form-label"></label>
+                        <textarea asp-for="Course.Description" class="form-control app-form-control" rows="4"></textarea>
+                        <span asp-validation-for="Course.Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <a asp-page="/Courses/Index" class="btn hero-btn-secondary">Cancel</a>
+                        <button type="submit" class="btn hero-btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,95 @@
+@page
+@model ADHDsBestFriend.Pages.Tasks.CreateModel
+@{
+    ViewData["Title"] = "Create Task";
+}
+
+<section class="subpage-hero">
+    <div class="container">
+        <div class="subpage-badge">Task Management</div>
+        <h1 class="subpage-title">Add Task</h1>
+        <p class="subpage-subtitle">
+            Create a task with a due date, course, priority, and status.
+        </p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="form-shell">
+            <div class="content-card">
+                @if (!Model.CourseOptions.Any())
+                {
+                <div class="empty-state">
+                    <h3>You need a course first</h3>
+                    <p>Create at least one course before adding a task.</p>
+                    <a asp-page="/Courses/Create" class="btn hero-btn-primary">Create Course</a>
+                </div>
+                }
+                else
+                {
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="TaskItem.Title" class="form-label"></label>
+                        <input asp-for="TaskItem.Title" class="form-control app-form-control" />
+                        <span asp-validation-for="TaskItem.Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="TaskItem.Description" class="form-label"></label>
+                        <textarea asp-for="TaskItem.Description" class="form-control app-form-control" rows="4"></textarea>
+                        <span asp-validation-for="TaskItem.Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="TaskItem.CourseId" class="form-label"></label>
+                            <select asp-for="TaskItem.CourseId" class="form-select app-form-control" asp-items="Model.CourseOptions">
+                                <option value="">Select a course</option>
+                            </select>
+                            <span asp-validation-for="TaskItem.CourseId" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="TaskItem.DueDate" class="form-label"></label>
+                            <input asp-for="TaskItem.DueDate" class="form-control app-form-control" type="date" />
+                            <span asp-validation-for="TaskItem.DueDate" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="TaskItem.Priority" class="form-label"></label>
+                            <select asp-for="TaskItem.Priority" class="form-select app-form-control">
+                                <option>Low</option>
+                                <option selected>Medium</option>
+                                <option>High</option>
+                            </select>
+                            <span asp-validation-for="TaskItem.Priority" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="TaskItem.Status" class="form-label"></label>
+                            <select asp-for="TaskItem.Status" class="form-select app-form-control">
+                                <option selected>Not Started</option>
+                                <option>In Progress</option>
+                                <option>Completed</option>
+                            </select>
+                            <span asp-validation-for="TaskItem.Status" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions mt-4">
+                        <a asp-page="/Tasks/Index" class="btn hero-btn-secondary">Cancel</a>
+                        <button type="submit" class="btn hero-btn-primary">Save Task</button>
+                    </div>
+                </form>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
